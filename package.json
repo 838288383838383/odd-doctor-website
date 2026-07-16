@@ -1,0 +1,16 @@
+{
+  "name": "odd-doctor-website",
+  "version": "1.0.0",
+  "description": "odd-doctor programming language website - built entirely with odd-doctor",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "oddoc run build.doctorodd",
+    "start": "node server.js",
+    "vercel-build": "oddoc run build.doctorodd"
+  },
+  "keywords": ["odd-doctor", "programming-language", "website"],
+  "author": "oddcorp",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

@@ -1,0 +1,723 @@
+use fmt
+use io
+use nerdfont
+
+fn main() {
+    fmt.println("Building odd-doctor website...")
+    
+    mkdir("public")
+    mkdir("public/css")
+    mkdir("public/js")
+    
+    build主页()
+    buildDocs()
+    buildExamples()
+    buildCSS()
+    buildJS()
+    
+    fmt.println("Build complete! Run 'npm run dev' to start.")
+}
+
+fn mkdir(path) {
+    io.run("mkdir", "-p", path)
+}
+
+fn build主页() {
+    html = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>odd-doctor - The Programming Language That Fights Back</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://www.nerdfonts.com/assets/css/webfont.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">
+                <i class="nf nf-fa-rocket"></i> odd-doctor
+            </a>
+            <div class="nav-links">
+                <a href="/docs"><i class="nf nf-fa-book"></i> Docs</a>
+                <a href="/examples"><i class="nf nf-fa-code"></i> Examples</a>
+                <a href="https://github.com/838288383838383/odd-doctor"><i class="nf nf-fa-github"></i> GitHub</a>
+                <a href="/playground" class="btn"><i class="nf nf-fa-play"></i> Try Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1><i class="nf nf-fa-rocket"></i> odd-doctor</h1>
+                <p class="tagline">The Programming Language That Fights Back</p>
+                <p class="description">
+                    A hybrid language combining Go's simplicity, Python's readability, 
+                    and Rust's safety. Files use <code>.doctorodd</code> extension.
+                </p>
+                <div class="hero-buttons">
+                    <a href="/docs" class="btn btn-primary"><i class="nf nf-fa-download"></i> Get Started</a>
+                    <a href="/examples" class="btn btn-secondary"><i class="nf nf-fa-code"></i> View Examples</a>
+                </div>
+            </div>
+            <div class="hero-code">
+                <pre><code><span class="keyword">use</span> fmt
+
+<span class="keyword">fn</span> <span class="function">main</span>() {
+    fmt.<span class="function">println</span>(<span class="string">"Hello, World!"</span>)
+}</code></pre>
+            </div>
+        </div>
+    </header>
+
+    <section class="features">
+        <div class="container">
+            <h2><i class="nf nf-fa-star"></i> Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <i class="nf nf-fa-shield-alt"></i>
+                    <h3>Static Typing</h3>
+                    <p>Catch errors at compile time with powerful type inference</p>
+                </div>
+                <div class="feature-card">
+                    <i class="nf nf-fa-lock"></i>
+                    <h3>Immutability by Default</h3>
+                    <p>Variables are immutable unless explicitly declared mutable</p>
+                </div>
+                <div class="feature-card">
+                    <i class="nf nf-fa-bolt"></i>
+                    <h3>First-Class Functions</h3>
+                    <p>Functions are values - pass them around, return them, store them</p>
+                </div>
+                <div class="feature-card">
+                    <i class="nf nf-fa-cog"></i>
+                    <h3>Built-in Standard Library</h3>
+                    <p>Strings, math, OS, time, arrays, and more - ready to use</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="install">
+        <div class="container">
+            <h2><i class="nf nf-fa-terminal"></i> Install</h2>
+            <div class="install-options">
+                <div class="install-card">
+                    <h3><i class="nf nf-fa-apple"></i> macOS / Linux</h3>
+                    <code>brew install odddoc</code>
+                </div>
+                <div class="install-card">
+                    <h3><i class="nf nf-fa-download"></i> Go</h3>
+                    <code>go install github.com/838288383838383/odd-doctor/cmd/oddoc@latest</code>
+                </div>
+                <div class="install-card">
+                    <h3><i class="nf nf-fa-code"></i> From Source</h3>
+                    <code>git clone https://github.com/838288383838383/odd-doctor.git</code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p><i class="nf nf-fa-copyright"></i> 2026 oddcorp. MIT & Apache 2.0 License.</p>
+        </div>
+    </footer>
+</body>
+</html>
+>
+    io.writeFile("public/index.html", html)
+    fmt.println("  Built: public/index.html")
+}
+
+fn buildDocs() {
+    html = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - odd-doctor</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://www.nerdfonts.com/assets/css/webfont.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo"><i class="nf nf-fa-rocket"></i> odd-doctor</a>
+            <div class="nav-links">
+                <a href="/docs" class="active"><i class="nf nf-fa-book"></i> Docs</a>
+                <a href="/examples"><i class="nf nf-fa-code"></i> Examples</a>
+                <a href="https://github.com/838288383838383/odd-doctor"><i class="nf nf-fa-github"></i> GitHub</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="docs">
+        <div class="container">
+            <aside class="sidebar">
+                <h3>Documentation</h3>
+                <ul>
+                    <li><a href="#getting-started"><i class="nf nf-fa-play"></i> Getting Started</a></li>
+                    <li><a href="#syntax"><i class="nf nf-fa-code"></i> Syntax</a></li>
+                    <li><a href="#types"><i class="nf nf-fa-database"></i> Types</a></li>
+                    <li><a href="#functions"><i class="nf nf-fa-cog"></i> Functions</a></li>
+                    <li><a href="#modules"><i class="nf nf-fa-cubes"></i> Modules</a></li>
+                </ul>
+            </aside>
+            
+            <div class="content">
+                <h1><i class="nf nf-fa-book"></i> Documentation</h1>
+                
+                <section id="getting-started">
+                    <h2>Getting Started</h2>
+                    <p>Create a file with <code>.doctorodd</code> extension:</p>
+                    <pre><code><span class="keyword">use</span> fmt
+
+<span class="keyword">fn</span> <span class="function">main</span>() {
+    fmt.<span class="function">println</span>(<span class="string">"Hello, World!"</span>)
+}</code></pre>
+                    <p>Run it:</p>
+                    <pre><code>oddoc run hello.doctorodd</code></pre>
+                </section>
+
+                <section id="syntax">
+                    <h2>Syntax</h2>
+                    <p>odd-doctor uses braces for blocks and <code>let</code>/<code>mut</code> for variables:</p>
+                    <pre><code><span class="keyword">let</span> x = <span class="number">10</span>      <span class="comment">// immutable</span>
+<span class="keyword">mut</span> y = <span class="number">20</span>      <span class="comment">// mutable</span>
+
+<span class="keyword">if</span> x > <span class="number">5</span> {
+    fmt.<span class="function">println</span>(<span class="string">"Big!"</span>)
+}</code></pre>
+                </section>
+
+                <section id="types">
+                    <h2>Types</h2>
+                    <ul>
+                        <li><code>int</code> - Integer numbers</li>
+                        <li><code>float</code> - Decimal numbers</li>
+                        <li><code>string</code> - Text</li>
+                        <li><code>bool</code> - true/false</li>
+                        <li><code>array</code> - Lists</li>
+                        <li><code>map</code> - Key-value pairs</li>
+                    </ul>
+                </section>
+
+                <section id="functions">
+                    <h2>Functions</h2>
+                    <pre><code><span class="keyword">fn</span> <span class="function">add</span>(a, b) {
+    <span class="keyword">return</span> a + b
+}
+
+<span class="keyword">let</span> result = <span class="function">add</span>(<span class="number">5</span>, <span class="number">3</span>)</code></pre>
+                </section>
+
+                <section id="modules">
+                    <h2>Modules</h2>
+                    <pre><code><span class="keyword">use</span> fmt
+<span class="keyword">use</span> math
+<span class="keyword">use</span> strings
+<span class="keyword">use</span> os
+<span class="keyword">use</span> gui</code></pre>
+                </section>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
+>
+    io.writeFile("public/docs.html", html)
+    fmt.println("  Built: public/docs.html")
+}
+
+fn buildExamples() {
+    html = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examples - odd-doctor</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://www.nerdfonts.com/assets/css/webfont.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo"><i class="nf nf-fa-rocket"></i> odd-doctor</a>
+            <div class="nav-links">
+                <a href="/docs"><i class="nf nf-fa-book"></i> Docs</a>
+                <a href="/examples" class="active"><i class="nf nf-fa-code"></i> Examples</a>
+                <a href="https://github.com/838288383838383/odd-doctor"><i class="nf nf-fa-github"></i> GitHub</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="examples">
+        <div class="container">
+            <h1><i class="nf nf-fa-code"></i> Examples</h1>
+            
+            <div class="example-grid">
+                <div class="example-card">
+                    <h3><i class="nf nf-fa-hand-peace"></i> Hello World</h3>
+                    <pre><code><span class="keyword">use</span> fmt
+
+<span class="keyword">fn</span> <span class="function">main</span>() {
+    fmt.<span class="function">println</span>(<span class="string">"Hello, World!"</span>)
+}</code></pre>
+                </div>
+
+                <div class="example-card">
+                    <h3><i class="nf nf-fa-calculator"></i> Fibonacci</h3>
+                    <pre><code><span class="keyword">use</span> fmt
+
+<span class="keyword">fn</span> <span class="function">fib</span>(n) {
+    <span class="keyword">if</span> n <= <span class="number">1</span> { <span class="keyword">return</span> n }
+    <span class="keyword">return</span> <span class="function">fib</span>(n - <span class="number">1</span>) + <span class="function">fib</span>(n - <span class="number">2</span>)
+}
+
+<span class="keyword">fn</span> <span class="function">main</span>() {
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="number">0</span>..<span class="number">10</span> {
+        fmt.<span class="function">println</span>(<span class="function">fib</span>(i))
+    }
+}</code></pre>
+                </div>
+
+                <div class="example-card">
+                    <h3><i class="nf nf-fa-paint-brush"></i> GUI App</h3>
+                    <pre><code><span class="keyword">use</span> gui
+
+<span class="keyword">fn</span> <span class="function">main</span>() {
+    gui.<span class="function">app</span>(<span class="string">"My App"</span>, <span class="string">"
+        &lt;h2&gt;Hello!&lt;/h2&gt;
+        &lt;button onclick='alert("Hi!")'&gt;
+            Click Me
+        &lt;/button&gt;
+    "</span>)
+}</code></pre>
+                </div>
+
+                <div class="example-card">
+                    <h3><i class="nf nf-fa-android"></i> ADB Control</h3>
+                    <pre><code><span class="keyword">use</span> fmt
+<span class="keyword">use</span> adb
+
+<span class="keyword">fn</span> <span class="function">main</span>() {
+    <span class="keyword">let</span> devices = adb.<span class="function">devices</span>()
+    fmt.<span class="function">println</span>(<span class="string">"Devices:"</span>, devices)
+    
+    adb.<span class="function">screenshot</span>(<span class="string">"screen.png"</span>)
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
+>
+    io.writeFile("public/examples.html", html)
+    fmt.println("  Built: public/examples.html")
+}
+
+fn buildCSS() {
+    css = <style>
+/* Reset & Base */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --bg: #1e1e2e;
+    --bg-dark: #181825;
+    --bg-card: #313244;
+    --text: #cdd6f4;
+    --text-dim: #a6adc8;
+    --blue: #89b4fa;
+    --green: #a6e3a1;
+    --red: #f38ba8;
+    --yellow: #f9e2af;
+    --purple: #cba6f7;
+    --cyan: #94e2d5;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    color: var(--blue);
+    text-decoration: none;
+}
+
+/* Navbar */
+.navbar {
+    background: var(--bg-dark);
+    padding: 15px 0;
+    border-bottom: 2px solid var(--bg-card);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--text-dim);
+    transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--blue);
+}
+
+/* Hero */
+.hero {
+    padding: 80px 0;
+    background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg) 100%);
+}
+
+.hero .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.hero h1 {
+    font-size: 3em;
+    color: var(--blue);
+}
+
+.tagline {
+    font-size: 1.5em;
+    color: var(--purple);
+    margin: 10px 0;
+}
+
+.description {
+    color: var(--text-dim);
+    margin: 20px 0;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: var(--blue);
+    color: var(--bg-dark);
+}
+
+.btn-secondary {
+    background: var(--bg-card);
+    color: var(--text);
+    border: 2px solid var(--blue);
+}
+
+.hero-code {
+    background: var(--bg-dark);
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid var(--bg-card);
+}
+
+.hero-code pre {
+    font-family: 'Fira Code', monospace;
+    font-size: 1.1em;
+}
+
+.keyword { color: var(--purple); }
+.function { color: var(--blue); }
+.string { color: var(--green); }
+.number { color: var(--yellow); }
+.comment { color: var(--text-dim); }
+
+/* Features */
+.features {
+    padding: 80px 0;
+}
+
+.features h2 {
+    text-align: center;
+    font-size: 2em;
+    margin-bottom: 40px;
+    color: var(--blue);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-card i {
+    font-size: 2em;
+    color: var(--blue);
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: var(--text-dim);
+    font-size: 0.9em;
+}
+
+/* Install */
+.install {
+    padding: 80px 0;
+    background: var(--bg-dark);
+}
+
+.install h2 {
+    text-align: center;
+    font-size: 2em;
+    margin-bottom: 40px;
+    color: var(--blue);
+}
+
+.install-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.install-card {
+    background: var(--bg-card);
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.install-card h3 {
+    color: var(--text);
+    margin-bottom: 15px;
+}
+
+.install-card code {
+    display: block;
+    background: var(--bg);
+    padding: 15px;
+    border-radius: 5px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85em;
+    color: var(--green);
+    overflow-x: auto;
+}
+
+/* Docs */
+.docs .container {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 40px;
+    padding: 40px 20px;
+}
+
+.sidebar {
+    position: sticky;
+    top: 20px;
+    align-self: start;
+}
+
+.sidebar h3 {
+    color: var(--blue);
+    margin-bottom: 15px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    margin: 10px 0;
+}
+
+.sidebar a {
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sidebar a:hover {
+    color: var(--blue);
+}
+
+.content section {
+    margin-bottom: 40px;
+}
+
+.content h2 {
+    color: var(--blue);
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--bg-card);
+}
+
+.content pre {
+    background: var(--bg-dark);
+    padding: 20px;
+    border-radius: 8px;
+    margin: 15px 0;
+    overflow-x: auto;
+    font-family: 'Fira Code', monospace;
+}
+
+.content code {
+    background: var(--bg-card);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Fira Code', monospace;
+}
+
+/* Examples */
+.examples {
+    padding: 40px 0;
+}
+
+.examples h1 {
+    text-align: center;
+    color: var(--blue);
+    margin-bottom: 40px;
+}
+
+.example-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.example-card {
+    background: var(--bg-card);
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.example-card h3 {
+    color: var(--text);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.example-card pre {
+    background: var(--bg-dark);
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9em;
+}
+
+/* Footer */
+footer {
+    background: var(--bg-dark);
+    padding: 30px 0;
+    text-align: center;
+    border-top: 2px solid var(--bg-card);
+}
+
+footer p {
+    color: var(--text-dim);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero .container {
+        grid-template-columns: 1fr;
+    }
+    
+    .feature-grid,
+    .install-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .example-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .docs .container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+>
+    io.writeFile("public/css/style.css", css)
+    fmt.println("  Built: public/css/style.css")
+}
+
+fn buildJS() {
+    js = <script>
+// odd-doctor website JS
+document.addEventListener('DOMContentLoaded', () => {
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+    
+    // Active nav link
+    const currentPath = window.location.pathname;
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        if (link.getAttribute('href') === currentPath) {
+            link.classList.add('active');
+        }
+    });
+});
+</script>
+>
+    io.writeFile("public/js/main.js", js)
+    fmt.println("  Built: public/js/main.js")
+}
